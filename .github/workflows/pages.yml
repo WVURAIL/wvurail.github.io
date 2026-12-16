@@ -1,0 +1,78 @@
+name: Publish wvurail.org
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish this main build after checking the Pages configuration
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: wvurail-org-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+    steps:
+      - name: Read the existing publisher without changing it
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: Build from source into a fresh directory
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: .
+          destination: ./_published
+          future: false
+      - name: Check the host, historical links and original documents
+        run: |
+          set -euo pipefail
+          cd _published
+          test "$(cat CNAME)" = wvurail.org
+          test ! -e _site
+          test ! -e .github
+          for page in index.html {contact,people,projects,ICE,chime,hirax,frb,dspiratalk,ret-dspira,dspira-2017,dspira-2018,dspira-2019,apps,apps/lst,apps/coord,blog,credits}/index.html blog/welcome-to-jekyll.html feed.xml sitemap.xml; do
+            test -s "$page" || { echo "::error::Missing $page"; exit 1; }
+          done
+          grep -Fq 'This is a legacy page.' index.html
+          grep -Fq 'https://rail.wvu.edu' dspira-2018/index.html
+          sha256sum --check <<'SUMS'
+          2bb65aae925f1d0e77a5cc8a0f2e2a288117259cb16fc29062f809223df161b2  tone_raw_acq/current.pdf
+          6c813e890ddcaa62ea6ad673494cb5fd327f214956e5ede63756018bbcd06cc5  _pages/isec.pdf
+          SUMS
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./_published
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.mode == 'workflow' && (github.event_name == 'push' || inputs.deploy)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish the checked artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
