@@ -52,7 +52,7 @@ jobs:
           for page in index.html {contact,people,projects,ICE,chime,hirax,frb,dspiratalk,ret-dspira,dspira-2017,dspira-2018,dspira-2019,apps,apps/lst,apps/coord,blog,credits}/index.html blog/welcome-to-jekyll.html feed.xml sitemap.xml; do
             test -s "$page" || { echo "::error::Missing $page"; exit 1; }
           done
-          grep -Fq 'This is a legacy page.' index.html
+          grep -Fq 'This site has moved to' index.html
           grep -Fq 'https://rail.wvu.edu' dspira-2018/index.html
           sha256sum --check <<'SUMS'
           2bb65aae925f1d0e77a5cc8a0f2e2a288117259cb16fc29062f809223df161b2  tone_raw_acq/current.pdf
