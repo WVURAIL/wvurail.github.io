@@ -16,12 +16,12 @@ This website was created with bits and pieces of the following libraries and pac
 
 | POSITION			| IMAGE				| CREDIT		  |
 |-------------------|-------------------|-----------------|
-| 	*Landing page*|Cover - GBT		| Pranav 	  	  |
+| 	*Landing page*|Cover - GBT		| Pranav ([pranav.sanghavi@mail.wvu.edu](mailto:pranav.sanghavi@mail.wvu.edu)) 	  	  |
 |	       	    	| CHIME				| Chime pathfinder|
 |	      	    	| ICE - System		| 				  |
 |	      	  	 	| HIRAX				|				  |
 |       		    | Radio Transient	| FRB			  |
-|	       		    | DSPiRA   			| Pranav		  |
+|	       		    | DSPiRA   			| Pranav ([pranav.sanghavi@mail.wvu.edu](mailto:pranav.sanghavi@mail.wvu.edu))		  |
 | *CHIME Page*   |				|				  | 
 | .                   |				|				  |
 | *FRB Page*     |				|				  |
