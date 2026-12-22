@@ -14,7 +14,7 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 title: WVU.RAIL
-email: wvurail@gmail.com
+email: rail@wvu.edu
 description: > # this means to ignore newlines until "baseurl:"
   RAIL is a multidisciplinary group within the Lane Department of Computer Science and Electrical Engineering at West Virgnia University that focuses on Engineering and Science solutions in Radio Astronomy.
 baseurl: "" # the subpath of your site, e.g. /blog
