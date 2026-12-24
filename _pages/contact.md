@@ -4,6 +4,4 @@ title: Contact
 permalink: /contact/
 ---
 
-Contact content goes here.
-
-My e-mail is [@.com](mailto:email@something.com).
+Email the lab at [rail@wvu.edu](mailto:rail@wvu.edu).
