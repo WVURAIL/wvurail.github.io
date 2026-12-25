@@ -8,9 +8,8 @@ Edit projects.html in ``_includes`` directory. Follow the style as previous entr
 
 ### Add new members
 
-- Add person to ``data/people.yml``
-- For Faculty mimic section under the faculty container
-- For Graduate Student members -- edit CSS in ''head.html'' if odd number of graduate students and ``people.html''.
+- Current members are listed at https://rail.wvu.edu/. This old copy lists only the faculty, in ``_includes/people.html``.
+- Authors of blog posts are in ``_data/people.yml``.
 
 ### Adding Pages
 

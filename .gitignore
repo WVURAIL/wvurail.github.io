@@ -1,0 +1,6 @@
+# What Jekyll and Bundler make on your computer
+_site/
+.sass-cache/
+.jekyll-cache/
+.bundle/
+vendor/
